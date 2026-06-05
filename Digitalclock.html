@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Digital Clock</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    height:100vh;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    color:white;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    margin-bottom:15px;
+    font-size:40px;
+    color:cyan;
+    text-shadow:0 0 15px cyan;
+}
+
+#greeting{
+    margin-bottom:20px;
+    font-size:24px;
+}
+
+#clock{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:20px;
+    padding:25px 35px;
+    box-shadow:0 0 25px rgba(0,255,255,0.4);
+}
+
+.time{
+    font-size:55px;
+    font-weight:bold;
+}
+
+.date{
+    margin-top:15px;
+    font-size:20px;
+    color:#ddd;
+}
+
+.time span{
+    min-width:60px;
+    display:inline-block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🕒 Digital Clock</h1>
+
+    <h2 id="greeting">Good Morning 🌞</h2>
+
+    <div id="clock">
+        <div class="time">
+            <span id="hours">00</span> :
+            <span id="minutes">00</span> :
+            <span id="seconds">00</span>
+            <span id="ampm">AM</span>
+        </div>
+
+        <div class="date">
+            <span id="day">Monday</span>,
+            <span id="date">01</span>
+            <span id="month">January</span>
+            <span id="year">2026</span>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateClock(){
+
+    const now = new Date();
+
+    let hours = now.getHours();
+    const originalHour = hours;
+
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+
+    const ampm = hours >= 12 ? "PM" : "AM";
+
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+
+    const days = [
+        "Sunday","Monday","Tuesday",
+        "Wednesday","Thursday","Friday","Saturday"
+    ];
+
+    const months = [
+        "January","February","March","April",
+        "May","June","July","August",
+        "September","October","November","December"
+    ];
+
+    let greeting = "Good Morning 🌞";
+
+    if(originalHour >= 12 && originalHour < 17){
+        greeting = "Good Afternoon ☀️";
+    }
+    else if(originalHour >= 17){
+        greeting = "Good Evening 🌙";
+    }
+
+    document.getElementById("greeting").textContent = greeting;
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2,"0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2,"0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2,"0");
+
+    document.getElementById("ampm").textContent = ampm;
+
+    document.getElementById("day").textContent =
+        days[now.getDay()];
+
+    document.getElementById("date").textContent =
+        now.getDate();
+
+    document.getElementById("month").textContent =
+        months[now.getMonth()];
+
+    document.getElementById("year").textContent =
+        now.getFullYear();
+}
+
+setInterval(updateClock,1000);
+updateClock();
+</script>
+
+</body>
+</html>
